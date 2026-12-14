@@ -1,0 +1,209 @@
+export type PermissionMap = Record<string, string[]>;
+
+export interface CmsUser {
+  id: string;
+  email?: string;
+  username?: string;
+  name?: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  roleId: string;
+  roleName?: string;
+  isSuperAdmin?: boolean;
+  permissions?: PermissionMap;
+}
+
+export interface PaginatedResult<T> {
+  items: T[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface DashboardStats {
+  techSkills: number;
+  softSkills: number;
+  projects: number;
+  experiences: number;
+  educations: number;
+  certificates: number;
+  totalContacts: number;
+  newContacts: number;
+}
+
+export interface SiteProfile {
+  id: string;
+  general: {
+    brandName?: string;
+    versionBadge?: string;
+    signatureTag?: string;
+    fullName?: string;
+    email?: string;
+    phone?: string;
+    profilePhotoUrl?: string;
+  };
+  hero: {
+    id?: Record<string, any>;
+    en?: Record<string, any>;
+  };
+  resume: {
+    id?: Record<string, any>;
+    en?: Record<string, any>;
+  };
+  languages: Array<{
+    labelId: string;
+    labelEn: string;
+    variant?: string;
+  }>;
+  socials: Array<{
+    label: string;
+    iconKey: string;
+    url: string;
+  }>;
+  sections: {
+    id?: Record<string, any>;
+    en?: Record<string, any>;
+  };
+}
+
+export type SkillKind = 'TECH' | 'SOFT';
+
+export interface PortfolioSkill {
+  id: string;
+  kind: SkillKind;
+  name: string;
+  iconUrl: string | null;
+  iconKey: string | null;
+  accentBg: string | null;
+  showInMarquee: boolean;
+  showInArena: boolean;
+  titleId: string | null;
+  descriptionId: string | null;
+  titleEn: string | null;
+  descriptionEn: string | null;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export type ProjectCategory = 'fullstack' | 'frontend' | 'backend';
+
+export interface PortfolioProject {
+  id: string;
+  slug: string;
+  category: ProjectCategory;
+  year: string;
+  bgColor: string;
+  rotate: string;
+  colSpan: string;
+  artStyle: string;
+  thumbnailUrl: string | null;
+  liveUrl: string | null;
+  repoUrl: string | null;
+  stack: string[];
+  titleId: string;
+  badgeLabelId: string;
+  descriptionId: string;
+  highlightsId: string[];
+  titleEn: string;
+  badgeLabelEn: string;
+  descriptionEn: string;
+  highlightsEn: string[];
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export interface ExperienceRole {
+  positionId: string;
+  nameId: string;
+  descriptionId: string;
+  positionEn: string;
+  nameEn: string;
+  descriptionEn: string;
+  startAt: number;
+  endAt: number;
+  isOngoing: boolean;
+}
+
+export interface PortfolioExperience {
+  id: string;
+  companyName: string;
+  shortCode: string;
+  logoUrl: string | null;
+  addressId: string;
+  addressEn: string;
+  roles: ExperienceRole[];
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export type EducationKind = 'EDUCATION' | 'BOOTCAMP';
+
+export interface PortfolioEducation {
+  id: string;
+  kind: EducationKind;
+  name: string;
+  startAt: number | null;
+  endAt: number | null;
+  isOngoing: boolean;
+  periodLabelId: string | null;
+  periodLabelEn: string | null;
+  location: string;
+  serviceById: string | null;
+  serviceByEn: string | null;
+  degreeOrProgramId: string;
+  degreeOrProgramEn: string;
+  summaryId: string;
+  summaryEn: string;
+  highlightsId: string[];
+  highlightsEn: string[];
+  tagsId: string[];
+  tagsEn: string[];
+  cardClass: string;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export interface PortfolioCertificate {
+  id: string;
+  name: string;
+  issuer: string;
+  category: string;
+  credentialId: string;
+  url: string;
+  previewEmbedUrl: string | null;
+  bg: string;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export type ContactStatus = 'NEW' | 'READ' | 'REPLIED' | 'ARCHIVED';
+
+export interface ContactInquiry {
+  id: string;
+  name: string;
+  email: string;
+  description: string | null;
+  status: ContactStatus;
+  ipAddress: string | null;
+  createdAt: string;
+}
+
+export interface RoleItem {
+  id: string;
+  name: string;
+  description: string | null;
+  permissions: PermissionMap;
+  status: 'ACTIVE' | 'INACTIVE';
+  isCanDeleted: boolean;
+}
+
+export interface ManagedUserItem {
+  id: string;
+  username: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string;
+  roleId: string;
+  status: 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
+  role?: { id: string; name: string; status: string };
+}

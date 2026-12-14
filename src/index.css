@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-mono-cms {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cms-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px -6px rgba(15, 23, 42, 0.05);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cms-card-hover:hover {
+  border-color: #c7d2fe !important;
+  box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.16);
+  transform: translateY(-2px);
+}
+
+.cms-table-card .ant-card-body {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.cms-table-card .ant-table-wrapper .ant-table {
+  border-radius: 14px;
+}
+
+.cms-table-card .ant-table-thead > tr > th {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.cms-table-card .ant-table-tbody > tr:hover > td {
+  background: #f8faff !important;
+}
+
+.cms-table-card .ant-table-pagination {
+  margin: 14px 16px !important;
+}
+
+.cms-locale-col {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cms-sider .ant-layout-sider-children {
+  background: #0f172a;
+}
+
+.cms-sider .ant-layout-sider-trigger {
+  background: #0b1220 !important;
+  border-top: 1px solid #1e293b;
+  color: #cbd5e1 !important;
+}
+
+.cms-sider .ant-menu-dark .ant-menu-item-selected {
+  background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.cms-sider .ant-menu-item,
+.cms-sider .ant-menu-submenu-title {
+  border-radius: 8px !important;
+}
+
+.cms-sticky-bar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.18);
+}
