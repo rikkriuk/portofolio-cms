@@ -40,6 +40,7 @@ export const ProfilePage = () => {
   const fullNameWatch = Form.useWatch(['general', 'fullName'], form) as string | undefined;
   const brandWatch = Form.useWatch(['general', 'brandName'], form) as string | undefined;
   const signatureWatch = Form.useWatch(['general', 'signatureTag'], form) as string | undefined;
+  const pdfUrlWatch = Form.useWatch('pdfUrl', form) as string | undefined;
 
   useEffect(() => {
     let active = true;
@@ -47,8 +48,16 @@ export const ProfilePage = () => {
       try {
         const profile = await cmsApi.profile.get();
         if (!active) return;
-        setInitialProfile(profile);
-        form.setFieldsValue(profile);
+        const normalizedProfile: SiteProfile = {
+          ...profile,
+          pdfUrl:
+            profile.pdfUrl ||
+            (typeof profile.resume?.id?.pdfUrl === 'string' && profile.resume.id.pdfUrl) ||
+            (typeof profile.resume?.en?.pdfUrl === 'string' && profile.resume.en.pdfUrl) ||
+            null,
+        };
+        setInitialProfile(normalizedProfile);
+        form.setFieldsValue(normalizedProfile);
       } catch (err) {
         if (active) {
           message.error(err instanceof Error ? err.message : 'Gagal memuat profil');
@@ -65,7 +74,14 @@ export const ProfilePage = () => {
   const handleSave = async (values: any) => {
     setSaving(true);
     try {
-      const updated = await cmsApi.profile.update(values);
+      const normalizedPdfUrl =
+        typeof values?.pdfUrl === 'string' && values.pdfUrl.trim().length > 0
+          ? values.pdfUrl.trim()
+          : null;
+      const updated = await cmsApi.profile.update({
+        ...values,
+        pdfUrl: normalizedPdfUrl,
+      });
       setInitialProfile(updated);
       form.setFieldsValue(updated);
       message.success('Profil & copywriting berhasil disimpan.');
@@ -170,66 +186,19 @@ export const ProfilePage = () => {
       <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
         <LocaleBadge locale={locale} />
         <Text type="secondary" className="text-xs">
-          Modal Ringkasan CV
+          Override pdfUrl khusus {locale.toUpperCase()} (opsional)
         </Text>
       </div>
-      <Row gutter={12}>
-        <Col xs={12}>
-          <Form.Item label="Badge Header" name={['resume', locale, 'badge']}>
-            <Input />
-          </Form.Item>
-        </Col>
-        <Col xs={12}>
-          <Form.Item label="Lokasi" name={['resume', locale, 'location']}>
-            <Input />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <Form.Item label="Ringkasan Profil" name={['resume', locale, 'summary']}>
-            <TextArea rows={3} />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <Form.Item label="Judul Section Pengalaman" name={['resume', locale, 'experienceHeading']}>
-            <Input />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <Form.Item label="Nama Perusahaan" name={['resume', locale, 'companyName']}>
-            <Input />
-          </Form.Item>
-        </Col>
-        <Col xs={12}>
-          <Form.Item label="Baris Role Fulltime" name={['resume', locale, 'roleFulltime']}>
-            <Input />
-          </Form.Item>
-        </Col>
-        <Col xs={12}>
-          <Form.Item label="Baris Role Magang" name={['resume', locale, 'roleIntern']}>
-            <Input />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <Form.Item label="Judul Section Proyek Unggulan" name={['resume', locale, 'highlightHeading']}>
-            <Input />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <Form.Item label="Proyek Unggulan" name={['resume', locale, 'highlightTitle']}>
-            <Input />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <Form.Item label="Deskripsi Proyek Unggulan" name={['resume', locale, 'highlightDesc']}>
-            <TextArea rows={2} />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <Form.Item label="Teks Tombol Kontak Modal" name={['resume', locale, 'contactCta']}>
-            <Input />
-          </Form.Item>
-        </Col>
-      </Row>
+      <Form.Item
+        label={`Link Resume Khusus ${locale.toUpperCase()} (Opsional)`}
+        name={['resume', locale, 'pdfUrl']}
+        tooltip="Kosongkan untuk mengikuti pdfUrl utama di Tab 1 (Identitas & Foto)."
+      >
+        <Input
+          placeholder="https://docs.google.com/document/d/.../edit?usp=sharing"
+          allowClear
+        />
+      </Form.Item>
     </div>
   );
 
@@ -452,6 +421,18 @@ export const ProfilePage = () => {
                         </Col>
                         <Col xs={24}>
                           <Form.Item
+                            label="Link CV / Resume (pdfUrl — Google Docs / PDF)"
+                            name="pdfUrl"
+                            tooltip="Tempel link Google Docs (Anyone with link -> Viewer) atau URL PDF langsung; otomatis dipakai Modal Preview & Download PDF di web."
+                          >
+                            <Input
+                              placeholder="https://docs.google.com/document/d/.../edit?usp=sharing"
+                              allowClear
+                            />
+                          </Form.Item>
+                        </Col>
+                        <Col xs={24}>
+                          <Form.Item
                             label="Foto Profil Hero (Upload ke Supabase atau URL)"
                             name={['general', 'profilePhotoUrl']}
                           >
@@ -490,6 +471,21 @@ export const ProfilePage = () => {
                               {'{ }'}
                             </span>
                           </div>
+                        </div>
+                        <div className="pt-1 flex items-center justify-between gap-2 text-xs">
+                          <Text type="secondary">CV / Resume (pdfUrl):</Text>
+                          {pdfUrlWatch ? (
+                            <a
+                              href={pdfUrlWatch}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-semibold text-indigo-600 hover:underline truncate max-w-[180px]"
+                            >
+                              Buka Link CV →
+                            </a>
+                          ) : (
+                            <Text type="secondary">Belum diatur</Text>
+                          )}
                         </div>
                       </div>
                     </Col>
@@ -659,7 +655,7 @@ export const ProfilePage = () => {
               },
               {
                 key: 'resume',
-                label: '4. Modal Resume (ID vs EN)',
+                label: '4. Resume PDF (Opsional ID/EN)',
                 forceRender: true,
                 children: (
                   <Row gutter={[16, 16]}>

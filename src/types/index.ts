@@ -33,6 +33,7 @@ export interface DashboardStats {
 
 export interface SiteProfile {
   id: string;
+  pdfUrl?: string | null;
   general: {
     brandName?: string;
     versionBadge?: string;
