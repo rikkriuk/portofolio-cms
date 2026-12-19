@@ -209,3 +209,63 @@ export interface ManagedUserItem {
   status: 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
   role?: { id: string; name: string; status: string };
 }
+
+export interface PrivateLetterMoment {
+  time: string | null;
+  paragraphs: string[];
+  isClosing?: boolean;
+}
+
+export interface PrivateLetterPostmark {
+  top: string;
+  big: string;
+  bottom: string;
+}
+
+export interface PrivateLetterSong {
+  title: string;
+  artist: string;
+}
+
+export type PrivateLetterTheme = 'rose-moon' | 'midnight-vinyl' | 'botanical-atelier';
+
+export interface PrivateLetterDetail {
+  id: string;
+  slug: string;
+  theme: PrivateLetterTheme;
+  isActive: boolean;
+  notifyTelegram: boolean;
+  hasAccessCode: boolean;
+  hasAudio: boolean;
+  audioFilename: string | null;
+  tokenVersion: number;
+  accessCount: number;
+  lastAccessedAt: string | null;
+  recipientName: string;
+  title: string;
+  kicker: string;
+  stampText: string;
+  closingSign: string;
+  outroText: string;
+  authorInitial: string;
+  postmark: PrivateLetterPostmark;
+  song: PrivateLetterSong | null;
+  moments: PrivateLetterMoment[];
+}
+
+export interface UpdatePrivateLetterPayload {
+  theme?: PrivateLetterTheme;
+  isActive?: boolean;
+  notifyTelegram?: boolean;
+  recipientName?: string;
+  accessCode?: string;
+  title?: string;
+  kicker?: string;
+  stampText?: string;
+  closingSign?: string;
+  outroText?: string;
+  authorInitial?: string;
+  postmark?: PrivateLetterPostmark;
+  song?: PrivateLetterSong;
+  moments?: PrivateLetterMoment[];
+}

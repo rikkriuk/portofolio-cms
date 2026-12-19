@@ -6,6 +6,7 @@ import {
   DownOutlined,
   ExportOutlined,
   GlobalOutlined,
+  HeartOutlined,
   KeyOutlined,
   LogoutOutlined,
   MailOutlined,
@@ -156,6 +157,15 @@ export const CmsLayout = ({ children }: { children: ReactNode }) => {
                 key: '/certificates',
                 icon: <SafetyCertificateOutlined />,
                 label: 'Certificates',
+              },
+            ]
+          : []),
+        ...(can('LETTER', 'DETAIL')
+          ? [
+              {
+                key: '/letters',
+                icon: <HeartOutlined />,
+                label: 'Private Letter',
               },
             ]
           : []),

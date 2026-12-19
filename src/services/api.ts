@@ -11,8 +11,10 @@ import type {
   PortfolioExperience,
   PortfolioProject,
   PortfolioSkill,
+  PrivateLetterDetail,
   RoleItem,
   SiteProfile,
+  UpdatePrivateLetterPayload,
 } from '../types';
 
 const STORAGE_KEY = 'rikkriuk_cms_session_v1';
@@ -238,6 +240,53 @@ export const cmsApi = {
   },
   users: createResourceApi<ManagedUserItem>('/v1/users'),
   roles: createResourceApi<RoleItem>('/v1/roles'),
+  letters: {
+    getDefault: () => apiRequest<PrivateLetterDetail>('/v1/cms/letters/default'),
+    updateDefault: (payload: UpdatePrivateLetterPayload) =>
+      apiRequest<PrivateLetterDetail>('/v1/cms/letters/default', {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      }),
+    revokeDefault: () =>
+      apiRequest<{ ok: boolean; tokenVersion: number }>(
+        '/v1/cms/letters/default/revoke',
+        { method: 'POST' },
+      ),
+    uploadAudio: (file: File) => {
+      const formData = new FormData();
+      formData.append('file', file);
+      return apiRequest<{ ok: boolean; audioFilename: string; hasAudio: boolean }>(
+        '/v1/cms/letters/default/audio',
+        {
+          method: 'POST',
+          body: formData,
+        },
+      );
+    },
+    fetchAudioBlobUrl: async (retry = true): Promise<string> => {
+      const session = loadSession();
+      const headers = new Headers();
+      if (session?.accessToken) {
+        headers.set('Authorization', `Bearer ${session.accessToken}`);
+      }
+      const res = await fetch(`${API_BASE_URL}/v1/cms/letters/default/audio`, {
+        headers,
+      });
+      if (res.status === 401 && retry && session?.refreshToken) {
+        const refreshed = await rotateRefreshToken(session);
+        if (refreshed) {
+          return cmsApi.letters.fetchAudioBlobUrl(false);
+        }
+        saveSession(null);
+        onForceLogout?.();
+      }
+      if (!res.ok) {
+        throw new Error(`Gagal memuat audio (${res.status})`);
+      }
+      const blob = await res.blob();
+      return URL.createObjectURL(blob);
+    },
+  },
 };
 
 export function hasPermission(

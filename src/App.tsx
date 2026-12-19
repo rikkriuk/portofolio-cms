@@ -8,6 +8,7 @@ import { ContactsPage } from './pages/ContactsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { EducationsPage } from './pages/EducationsPage';
 import { ExperiencesPage } from './pages/ExperiencesPage';
+import { LettersPage } from './pages/LettersPage';
 import { LoginPage } from './pages/LoginPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -94,6 +95,7 @@ export function App() {
                 <Route path="/experiences" element={<ExperiencesPage />} />
                 <Route path="/educations" element={<EducationsPage />} />
                 <Route path="/certificates" element={<CertificatesPage />} />
+                <Route path="/letters" element={<LettersPage />} />
                 <Route path="/users" element={<UsersPage />} />
                 <Route path="/roles" element={<RolesPage />} />
               </Route>
