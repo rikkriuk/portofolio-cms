@@ -100,6 +100,7 @@ export interface PortfolioProject {
   thumbnailUrl: string | null;
   liveUrl: string | null;
   repoUrl: string | null;
+  totalUsers: string | null;
   stack: string[];
   titleId: string;
   badgeLabelId: string;

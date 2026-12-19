@@ -106,6 +106,7 @@ export const ProjectsPage = () => {
         thumbnailUrl: rest.thumbnailUrl?.trim() || null,
         liveUrl: rest.liveUrl?.trim() || null,
         repoUrl: rest.repoUrl?.trim() || null,
+        totalUsers: rest.totalUsers?.trim() || null,
         sortOrder: rest.sortOrder ?? 0,
         isActive: rest.isActive ?? true,
       };
@@ -226,6 +227,19 @@ export const ProjectsPage = () => {
               render: (cat: ProjectCategory) => (
                 <Tag color={CATEGORY_COLORS[cat] || 'default'}>{cat.toUpperCase()}</Tag>
               ),
+            },
+            {
+              title: 'Total User',
+              dataIndex: 'totalUsers',
+              width: 120,
+              render: (val: string | null) =>
+                val ? (
+                  <Tag color="green">{val}</Tag>
+                ) : (
+                  <Text type="secondary" className="text-xs">
+                    -
+                  </Text>
+                ),
             },
             {
               title: 'Tech Stack',
@@ -515,12 +529,21 @@ export const ProjectsPage = () => {
                       </Form.Item>
                     </Col>
 
-                    <Col xs={12}>
+                    <Col xs={24} sm={12}>
+                      <Form.Item
+                        label="Total User / Pengguna (Highlight, Opsional)"
+                        name="totalUsers"
+                      >
+                        <Input placeholder="Contoh: 400+ atau 1.000+" maxLength={60} />
+                      </Form.Item>
+                    </Col>
+
+                    <Col xs={12} sm={6}>
                       <Form.Item label="Urutan Tampil" name="sortOrder">
                         <InputNumber min={0} style={{ width: '100%' }} />
                       </Form.Item>
                     </Col>
-                    <Col xs={12}>
+                    <Col xs={12} sm={6}>
                       <Form.Item label="Status Aktif" name="isActive" valuePropName="checked">
                         <Switch />
                       </Form.Item>
