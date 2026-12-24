@@ -22,6 +22,7 @@ export interface PaginatedResult<T> {
 
 export interface DashboardStats {
   techSkills: number;
+  toolSkills?: number;
   softSkills: number;
   projects: number;
   experiences: number;
@@ -67,7 +68,7 @@ export interface SiteProfile {
   };
 }
 
-export type SkillKind = 'TECH' | 'SOFT';
+export type SkillKind = 'TECH' | 'SOFT' | 'TOOL';
 
 export interface PortfolioSkill {
   id: string;
@@ -227,7 +228,11 @@ export interface PrivateLetterSong {
   artist: string;
 }
 
-export type PrivateLetterTheme = 'rose-moon' | 'midnight-vinyl' | 'botanical-atelier';
+export enum PrivateLetterTheme {
+  ROSE_MOON = 'rose-moon',
+  MIDNIGHT_VINYL = 'midnight-vinyl',
+  BOTANICAL_ATELIER = 'botanical-atelier',
+}
 
 export interface PrivateLetterDetail {
   id: string;

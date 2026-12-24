@@ -35,6 +35,8 @@ import type { PortfolioSkill, SkillKind } from '../types';
 
 const { Text } = Typography;
 
+const isIconKind = (kind?: SkillKind) => kind === 'TECH' || kind === 'TOOL';
+
 export const SkillsPage = () => {
   const { can } = useAuth();
   const table = useCmsTable<PortfolioSkill, { kind?: string }>(cmsApi.skills.list);
@@ -47,11 +49,12 @@ export const SkillsPage = () => {
   const openDrawer = (item?: PortfolioSkill) => {
     setEditing(item ?? null);
     form.resetFields();
+    const defaultKind = (table.filters.kind as SkillKind) || 'TECH';
     form.setFieldsValue(
       item ?? {
-        kind: (table.filters.kind as SkillKind) || 'TECH',
-        showInMarquee: true,
-        showInArena: true,
+        kind: defaultKind,
+        showInMarquee: defaultKind === 'TECH',
+        showInArena: defaultKind === 'TECH',
         isActive: true,
         sortOrder: table.total + 1,
         accentBg: 'bg-[#FFE066]',
@@ -96,7 +99,7 @@ export const SkillsPage = () => {
     <div className="space-y-5">
       <PageHeader
         title="Skills & Tech Stack"
-        subtitle="Kelola ikon teknologi yang melayang di Hero Marquee / Arena Physics dan daftar Soft Skills bilingual."
+        subtitle="Kelola ikon Tech Stack (Arena Physics), Dev Tools, dan daftar Soft Skills bilingual."
         count={table.total}
         countLabel="skill"
         icon={<CodeOutlined />}
@@ -119,6 +122,7 @@ export const SkillsPage = () => {
               options={[
                 { label: 'Semua', value: 'ALL' },
                 { label: 'Tech Stack', value: 'TECH' },
+                { label: 'Tools', value: 'TOOL' },
                 { label: 'Soft Skill', value: 'SOFT' },
               ]}
             />
@@ -158,7 +162,7 @@ export const SkillsPage = () => {
                 return (
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center shrink-0 overflow-hidden">
-                      {r.kind === 'TECH' && iconPreview ? (
+                      {isIconKind(r.kind) && iconPreview ? (
                         <img
                           src={iconPreview}
                           alt={r.name}
@@ -170,10 +174,10 @@ export const SkillsPage = () => {
                     </div>
                     <div>
                       <div className="font-semibold text-slate-900">
-                        {r.kind === 'TECH' ? r.name : r.titleId || r.name}
+                        {isIconKind(r.kind) ? r.name : r.titleId || r.name}
                       </div>
                       <Text type="secondary" className="text-xs">
-                        {r.kind === 'TECH'
+                        {isIconKind(r.kind)
                           ? r.iconUrl || 'Tanpa icon URL'
                           : r.titleEn || r.name}
                       </Text>
@@ -187,7 +191,7 @@ export const SkillsPage = () => {
               dataIndex: 'kind',
               width: 120,
               render: (k: SkillKind) => (
-                <Tag color={k === 'TECH' ? 'blue' : 'purple'}>{k}</Tag>
+                <Tag color={k === 'TECH' ? 'blue' : k === 'TOOL' ? 'cyan' : 'purple'}>{k}</Tag>
               ),
             },
             {
@@ -198,6 +202,11 @@ export const SkillsPage = () => {
                   <Space size={4} wrap>
                     {r.showInMarquee && <Tag color="gold">Marquee</Tag>}
                     {r.showInArena && <Tag color="green">Arena</Tag>}
+                  </Space>
+                ) : r.kind === 'TOOL' ? (
+                  <Space size={4} wrap>
+                    <Tag color="cyan">Section Tools</Tag>
+                    {r.showInMarquee && <Tag color="gold">Marquee</Tag>}
                   </Space>
                 ) : (
                   <Space size={4}>
@@ -275,8 +284,18 @@ export const SkillsPage = () => {
             <Col xs={12}>
               <Form.Item label="Jenis Skill" name="kind" rules={[{ required: true }]}>
                 <Select
+                  onChange={(nextKind: SkillKind) => {
+                    if (!editing) {
+                      if (nextKind === 'TOOL') {
+                        form.setFieldsValue({ showInMarquee: false, showInArena: false });
+                      } else if (nextKind === 'TECH') {
+                        form.setFieldsValue({ showInMarquee: true, showInArena: true });
+                      }
+                    }
+                  }}
                   options={[
-                    { label: 'TECH STACK (Icon)', value: 'TECH' },
+                    { label: 'TECH STACK (Arena Physics)', value: 'TECH' },
+                    { label: 'DEV TOOL (Section Tools)', value: 'TOOL' },
                     { label: 'SOFT SKILL (Kartu Bilingual)', value: 'SOFT' },
                   ]}
                 />
@@ -288,12 +307,12 @@ export const SkillsPage = () => {
                 name="name"
                 rules={[{ required: true, message: 'Nama wajib diisi' }]}
               >
-                <Input placeholder="REACT.JS atau collaboration" />
+                <Input placeholder="REACT.JS, VS CODE, atau collaboration" />
               </Form.Item>
             </Col>
           </Row>
 
-          {(kindWatch ?? 'TECH') === 'TECH' ? (
+          {isIconKind(kindWatch ?? 'TECH') ? (
             <Row gutter={12}>
               <Col xs={24}>
                 <Form.Item
@@ -311,11 +330,13 @@ export const SkillsPage = () => {
                   <Switch />
                 </Form.Item>
               </Col>
-              <Col xs={12}>
-                <Form.Item label="Tampil di Arena Physics" name="showInArena" valuePropName="checked">
-                  <Switch />
-                </Form.Item>
-              </Col>
+              {(kindWatch ?? 'TECH') === 'TECH' && (
+                <Col xs={12}>
+                  <Form.Item label="Tampil di Arena Physics" name="showInArena" valuePropName="checked">
+                    <Switch />
+                  </Form.Item>
+                </Col>
+              )}
             </Row>
           ) : (
             <div className="space-y-4">

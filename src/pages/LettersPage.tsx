@@ -36,10 +36,10 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { cmsApi } from '../services/api';
-import type {
-  PrivateLetterDetail,
+import {
   PrivateLetterTheme,
-  UpdatePrivateLetterPayload,
+  type PrivateLetterDetail,
+  type UpdatePrivateLetterPayload,
 } from '../types';
 
 const { Title, Text } = Typography;
@@ -60,7 +60,7 @@ interface LetterThemeOption {
 }
 
 const ThemeSelectorGrid = ({
-  value = 'rose-moon',
+  value = PrivateLetterTheme.ROSE_MOON,
   onChange,
   disabled = false,
 }: {
@@ -112,7 +112,7 @@ const ThemeSelectorGrid = ({
                 >
                   {option.badge}
                 </span>
-                {option.id === 'midnight-vinyl' ? (
+                {option.id === PrivateLetterTheme.MIDNIGHT_VINYL ? (
                   <div
                     className="w-6 h-6 rounded-full border-2 flex items-center justify-center"
                     style={{
@@ -197,7 +197,7 @@ const ThemeSelectorGrid = ({
 
 const LETTER_THEME_OPTIONS: LetterThemeOption[] = [
   {
-    id: 'rose-moon',
+    id: PrivateLetterTheme.ROSE_MOON,
     name: 'Rose Parchment & Bulan',
     subtitle: 'Tema Klasik (Original)',
     mood: 'Puitis · Intim · Melankolis',
@@ -211,7 +211,7 @@ const LETTER_THEME_OPTIONS: LetterThemeOption[] = [
     badge: 'KLASIK',
   },
   {
-    id: 'midnight-vinyl',
+    id: PrivateLetterTheme.MIDNIGHT_VINYL,
     name: 'Midnight Vinyl & Gold Foil',
     subtitle: 'Tema Salon Tengah Malam',
     mood: 'Mewah · Reflektif · Sinematik',
@@ -225,7 +225,7 @@ const LETTER_THEME_OPTIONS: LetterThemeOption[] = [
     badge: 'BARU',
   },
   {
-    id: 'botanical-atelier',
+    id: PrivateLetterTheme.BOTANICAL_ATELIER,
     name: 'Botanical Sunroom & Washi',
     subtitle: 'Tema Galeri Alam & Kertas Jepang',
     mood: 'Tenang · Hangat · Sastra',
@@ -268,7 +268,7 @@ interface LetterFormValues {
 
 function toFormValues(data: PrivateLetterDetail): LetterFormValues {
   return {
-    theme: data.theme || 'rose-moon',
+    theme: data.theme || PrivateLetterTheme.ROSE_MOON,
     isActive: data.isActive,
     notifyTelegram: data.notifyTelegram,
     recipientName: data.recipientName || '',
@@ -363,7 +363,7 @@ export const LettersPage = () => {
         theme:
           (values.theme as PrivateLetterTheme | undefined) ??
           detail?.theme ??
-          'rose-moon',
+          PrivateLetterTheme.ROSE_MOON,
         isActive: values.isActive ?? detail?.isActive ?? true,
         notifyTelegram: values.notifyTelegram ?? detail?.notifyTelegram ?? true,
         recipientName: safeTrim(values.recipientName, detail?.recipientName || ''),
@@ -442,7 +442,8 @@ export const LettersPage = () => {
     }
   };
 
-  const selectedTheme = Form.useWatch('theme', form) || detail?.theme || 'rose-moon';
+  const selectedTheme =
+    Form.useWatch('theme', form) || detail?.theme || PrivateLetterTheme.ROSE_MOON;
   const activeThemeMeta =
     LETTER_THEME_OPTIONS.find((item) => item.id === selectedTheme) ||
     LETTER_THEME_OPTIONS[0];

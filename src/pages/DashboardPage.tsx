@@ -84,9 +84,9 @@ export const DashboardPage = () => {
       visible: can('PROJECT', 'LIST'),
     },
     {
-      title: 'Tech & Soft Skills',
-      value: (stats?.techSkills ?? 0) + (stats?.softSkills ?? 0),
-      hint: `${stats?.techSkills ?? 0} tech + ${stats?.softSkills ?? 0} soft skills`,
+      title: 'Skills & Tools',
+      value: (stats?.techSkills ?? 0) + (stats?.toolSkills ?? 0) + (stats?.softSkills ?? 0),
+      hint: `${stats?.techSkills ?? 0} tech • ${stats?.toolSkills ?? 0} tools • ${stats?.softSkills ?? 0} soft`,
       icon: <CodeOutlined />,
       to: '/skills',
       iconBg: 'bg-amber-50 text-amber-600',

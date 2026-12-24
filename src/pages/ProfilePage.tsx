@@ -226,17 +226,22 @@ export const ProfilePage = () => {
             <Input />
           </Form.Item>
         </Col>
-        <Col xs={8}>
+        <Col xs={12} sm={6}>
           <Form.Item label="Subheading Tech Stack" name={['sections', locale, 'stackTechHeading']}>
             <Input />
           </Form.Item>
         </Col>
-        <Col xs={8}>
+        <Col xs={12} sm={6}>
+          <Form.Item label="Subheading Tools" name={['sections', locale, 'stackToolsHeading']}>
+            <Input placeholder={locale === 'id' ? 'PERANGKAT & TOOLS' : 'TOOLS & WORKFLOW'} />
+          </Form.Item>
+        </Col>
+        <Col xs={12} sm={6}>
           <Form.Item label="Subheading Soft Skills" name={['sections', locale, 'stackSoftHeading']}>
             <Input />
           </Form.Item>
         </Col>
-        <Col xs={8}>
+        <Col xs={12} sm={6}>
           <Form.Item label="Subheading Bahasa" name={['sections', locale, 'stackLanguagesHeading']}>
             <Input />
           </Form.Item>
