@@ -457,7 +457,7 @@ export const LettersPage = () => {
   }
 
   return (
-    <div className="space-y-5 max-w-6xl">
+    <div className="flex flex-col gap-5 max-w-6xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Title level={4} className="!mb-1">
@@ -487,7 +487,7 @@ export const LettersPage = () => {
       {detail && (
         <Row gutter={[16, 16]}>
           <Col xs={12} md={6}>
-            <Card size="small">
+            <Card size="small" className="h-full cms-card">
               <Statistic
                 title="Status Akses"
                 value={detail.isActive ? 'Aktif' : 'Nonaktif'}
@@ -496,12 +496,12 @@ export const LettersPage = () => {
             </Card>
           </Col>
           <Col xs={12} md={6}>
-            <Card size="small">
+            <Card size="small" className="h-full cms-card">
               <Statistic title="Total Dibuka" value={detail.accessCount} />
             </Card>
           </Col>
           <Col xs={12} md={6}>
-            <Card size="small">
+            <Card size="small" className="h-full cms-card">
               <div className="text-xs text-slate-500 mb-1">Desain Aktif</div>
               <div className="font-semibold text-sm truncate flex items-center gap-1.5">
                 <BgColorsOutlined className="text-indigo-500" />
@@ -513,7 +513,7 @@ export const LettersPage = () => {
             </Card>
           </Col>
           <Col xs={12} md={6}>
-            <Card size="small">
+            <Card size="small" className="h-full cms-card">
               <Statistic
                 title="Terakhir Dibuka"
                 value={
@@ -542,12 +542,12 @@ export const LettersPage = () => {
                 ),
                 forceRender: true,
                 children: (
-                  <div className="space-y-4">
+                  <div className="flex flex-col gap-4">
                     <Alert
                       type="info"
                       showIcon
                       icon={<BgColorsOutlined />}
-                      message="Pilih Desain Halaman Surat (/latters)"
+                      message="Pilih Desain Halaman Surat (/letters)"
                       description="Setiap tema memakai seluruh teks, cap pos, momen, dan musik yang sama tanpa mengubah isi tulisan Anda. Pilih kartu tema di bawah lalu klik Simpan Perubahan."
                     />
 
@@ -562,7 +562,7 @@ export const LettersPage = () => {
                 label: 'Penerima & Keamanan',
                 forceRender: true,
                 children: (
-                  <div className="space-y-4">
+                  <div className="flex flex-col gap-4">
                     <Alert
                       type="info"
                       showIcon
@@ -604,7 +604,7 @@ export const LettersPage = () => {
                       <Col xs={24} md={12}>
                         <Form.Item
                           name="isActive"
-                          label="Aktifkan Gerbang Surat (/latters)"
+                          label="Aktifkan Gerbang Surat (/letters)"
                           valuePropName="checked"
                         >
                           <Switch checkedChildren="Aktif" unCheckedChildren="Terkunci" />
@@ -649,7 +649,7 @@ export const LettersPage = () => {
                 label: 'Isi Surat, Cap & Momen',
                 forceRender: true,
                 children: (
-                  <div className="space-y-4">
+                  <div className="flex flex-col gap-4">
                     <Row gutter={16}>
                       <Col xs={24} md={14}>
                         <Form.Item
@@ -714,7 +714,7 @@ export const LettersPage = () => {
 
                     <Form.List name="moments">
                       {(fields, { add, remove, move }) => (
-                        <div className="space-y-4">
+                        <div className="flex flex-col gap-4">
                           {fields.map((field, index) => (
                             <Card
                               key={field.key}
@@ -795,7 +795,7 @@ export const LettersPage = () => {
                 label: 'Musik Latar (Privat)',
                 forceRender: true,
                 children: (
-                  <div className="space-y-4">
+                  <div className="flex flex-col gap-4">
                     <Row gutter={16}>
                       <Col xs={24} md={12}>
                         <Form.Item name="songTitle" label="Judul Lagu">

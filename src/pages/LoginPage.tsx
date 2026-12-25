@@ -1,6 +1,5 @@
 import {
   AppstoreOutlined,
-  CheckCircleFilled,
   LockOutlined,
   LoginOutlined,
   MailOutlined,
@@ -8,16 +7,10 @@ import {
 import { Alert, Button, Card, Form, Input, Typography } from 'antd';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import loginHeroImg from '../assets/login-hero.jpg';
 import { useAuth } from '../contexts/AuthContext';
 
 const { Title, Text } = Typography;
-
-const FEATURES = [
-  'Editor bilingual (Indonesia & English) terintegrasi penuh',
-  'Upload gambar & sertifikat langsung ke Supabase Storage',
-  'Autentikasi & manajemen akses RBAC oleh @rikkriuk/libs-auth',
-  'Perubahan langsung tayang di website portofolio publik',
-];
 
 export const LoginPage = () => {
   const { login } = useAuth();
@@ -60,25 +53,26 @@ export const LoginPage = () => {
           </div>
         </div>
 
-        <div className="relative z-10 space-y-6 max-w-md">
-          <div className="inline-block px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
-            Admin Control Center
+        <div className="relative z-10 flex flex-col gap-6 max-w-md">
+          <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(79,70,229,0.45)] bg-[#0F172A]">
+            <img
+              src={loginHeroImg}
+              alt="Ilustrasi dashboard kreatif Rikkriuk CMS"
+              className="w-full h-auto block object-cover aspect-[4/3]"
+            />
           </div>
-          <h1 className="text-3xl font-extrabold leading-snug tracking-tight m-0">
-            Kelola seluruh konten portofolio dalam satu tempat.
-          </h1>
-          <div className="space-y-3 pt-2">
-            {FEATURES.map((feat) => (
-              <div key={feat} className="flex items-start gap-2.5 text-sm text-slate-300">
-                <CheckCircleFilled className="text-emerald-400 mt-1 shrink-0" />
-                <span>{feat}</span>
-              </div>
-            ))}
+          <div className="space-y-4">
+            <div className="inline-block px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+              Admin Control Center
+            </div>
+            <h1 className="text-3xl font-extrabold leading-snug tracking-tight m-0">
+              Kelola seluruh konten portofolio dalam satu tempat.
+            </h1>
           </div>
         </div>
 
         <div className="relative z-10 text-xs text-slate-400 font-mono-cms">
-          POWERED BY @RIKKRIUK/LIBS-AUTH & SUPABASE STORAGE
+          RIKKRIUK.DEV
         </div>
       </div>
 
@@ -120,7 +114,7 @@ export const LoginPage = () => {
               <Input
                 autoFocus
                 prefix={<MailOutlined className="text-slate-400" />}
-                placeholder="rikiridwan949@gmail.com"
+                placeholder="johndoe@example.com"
               />
             </Form.Item>
 

@@ -3,6 +3,7 @@ import idID from 'antd/locale/id_ID';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { CmsLayout } from './layouts/CmsLayout';
+import { AnalyticsPage } from './pages/AnalyticsPage';
 import { CertificatesPage } from './pages/CertificatesPage';
 import { ContactsPage } from './pages/ContactsPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -88,6 +89,7 @@ export function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route element={<RequireAuth />}>
                 <Route path="/" element={<DashboardPage />} />
+                <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/contacts" element={<ContactsPage />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/skills" element={<SkillsPage />} />

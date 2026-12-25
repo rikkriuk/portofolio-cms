@@ -1,4 +1,5 @@
 import type {
+  AnalyticsSummaryResponse,
   CmsUser,
   ContactInquiry,
   ContactStatus,
@@ -200,6 +201,10 @@ export const cmsApi = {
   },
   dashboard: {
     stats: () => apiRequest<DashboardStats>('/v1/cms/dashboard/stats'),
+  },
+  analytics: {
+    summary: (days: 7 | 30 | 90 = 30) =>
+      apiRequest<AnalyticsSummaryResponse>(`/v1/cms/analytics?days=${days}`),
   },
   profile: {
     get: () => apiRequest<SiteProfile>('/v1/cms/profile'),

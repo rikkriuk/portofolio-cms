@@ -274,3 +274,55 @@ export interface UpdatePrivateLetterPayload {
   song?: PrivateLetterSong;
   moments?: PrivateLetterMoment[];
 }
+
+export interface AnalyticsBreakdownItem {
+  label: string;
+  count: number;
+}
+
+export interface AnalyticsTopTargetItem {
+  target: string;
+  eventType: string;
+  count: number;
+}
+
+export interface AnalyticsDailyPoint {
+  date: string;
+  views: number;
+  clicks: number;
+  sessions: number;
+}
+
+export interface AnalyticsRecentEvent {
+  id: string;
+  eventType: string;
+  target: string | null;
+  path: string;
+  country: string | null;
+  device: string | null;
+  browser: string | null;
+  lang: string | null;
+  createdAt: string;
+}
+
+export interface AnalyticsSummaryResponse {
+  days: number;
+  rangeStart: string;
+  summary: {
+    totalViews: number;
+    uniqueSessions: number;
+    totalClicks: number;
+    resumeViews: number;
+    resumeDownloads: number;
+    contactSubmits: number;
+  };
+  dailyTrend: AnalyticsDailyPoint[];
+  topTargets: AnalyticsTopTargetItem[];
+  breakdowns: {
+    devices: AnalyticsBreakdownItem[];
+    countries: AnalyticsBreakdownItem[];
+    languages: AnalyticsBreakdownItem[];
+    referrers: AnalyticsBreakdownItem[];
+  };
+  recentEvents: AnalyticsRecentEvent[];
+}

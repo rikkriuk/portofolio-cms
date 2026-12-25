@@ -1,5 +1,6 @@
 import {
   AppstoreOutlined,
+  BarChartOutlined,
   BookOutlined,
   CodeOutlined,
   DashboardOutlined,
@@ -92,6 +93,15 @@ export const CmsLayout = ({ children }: { children: ReactNode }) => {
           icon: <DashboardOutlined />,
           label: 'Dashboard',
         },
+        ...(can('PROJECT', 'LIST') || can('CONTACT', 'LIST') || can('SITE_PROFILE', 'DETAIL')
+          ? [
+              {
+                key: '/analytics',
+                icon: <BarChartOutlined />,
+                label: 'Analytics',
+              },
+            ]
+          : []),
         ...(can('CONTACT', 'LIST')
           ? [
               {
