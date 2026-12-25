@@ -26,6 +26,7 @@ import {
 } from 'antd';
 import { useState } from 'react';
 import { ImageUploadField } from '../components/ImageUploadField';
+import { resolvePendingUpload } from '../utils/pendingUploads';
 import { PageHeader } from '../components/PageHeader';
 import { useAuth } from '../contexts/AuthContext';
 import { useCmsTable } from '../hooks/useCmsTable';
@@ -71,9 +72,12 @@ export const ExperiencesPage = () => {
   const handleSubmit = async (values: Record<string, any>) => {
     setSaving(true);
     try {
+      const resolvedLogoUrl = await resolvePendingUpload(
+        values.logoUrl?.trim() || null,
+      );
       const payload = {
         ...values,
-        logoUrl: values.logoUrl?.trim() || null,
+        logoUrl: resolvedLogoUrl || null,
         sortOrder: values.sortOrder ?? 0,
         isActive: values.isActive ?? true,
       };
@@ -258,12 +262,12 @@ export const ExperiencesPage = () => {
             </Col>
             <Col xs={24}>
               <Form.Item
-                label="Foto / Logo Perusahaan (Upload ke Supabase atau URL — Opsional)"
+                label="Foto / Logo Perusahaan (Upload atau URL — Opsional)"
                 name="logoUrl"
               >
                 <ImageUploadField
                   folder="companies"
-                  placeholder="Upload logo/foto perusahaan ke Supabase atau tempel URL"
+                  placeholder="Upload logo/foto perusahaan atau tempel URL"
                 />
               </Form.Item>
             </Col>

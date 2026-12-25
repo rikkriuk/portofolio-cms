@@ -1,7 +1,10 @@
 import { DeleteOutlined, PictureOutlined, UploadOutlined } from '@ant-design/icons';
-import { Button, Image, Input, Space, Upload, message } from 'antd';
-import { useState } from 'react';
-import { cmsApi } from '../services/api';
+import { Button, Image, Input, Space, Tag, Upload, message } from 'antd';
+import {
+  clearPendingUpload,
+  isPendingUpload,
+  registerPendingUpload,
+} from '../utils/pendingUploads';
 
 type UploadFolder = 'profile' | 'projects' | 'skills' | 'certificates' | 'companies';
 
@@ -29,21 +32,27 @@ export const ImageUploadField = ({
   value,
   onChange,
   folder,
-  placeholder = 'https://... atau upload gambar (PNG/JPG/WebP/GIF/SVG) ke Supabase',
+  placeholder = 'https://... atau upload gambar (PNG/JPG/WebP/GIF/SVG)',
 }: ImageUploadFieldProps) => {
-  const [uploading, setUploading] = useState(false);
+  const pending = isPendingUpload(value);
 
   const isPreviewableImage = Boolean(
     value &&
       (/\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(value) ||
         value.includes('/storage/v1/object/public/') ||
-        value.startsWith('data:image/')),
+        value.startsWith('data:image/') ||
+        value.startsWith('blob:')),
   );
 
   const isVectorOrIcon =
     folder === 'skills' ||
     folder === 'companies' ||
     Boolean(value && (/\.svg(\?.*)?$/i.test(value) || value.startsWith('data:image/svg+xml')));
+
+  const handleClear = () => {
+    clearPendingUpload(value);
+    onChange?.(null);
+  };
 
   return (
     <div className="space-y-2">
@@ -82,40 +91,32 @@ export const ImageUploadField = ({
                   message.warning('Ukuran maksimal gambar 5 MB.');
                   return Upload.LIST_IGNORE;
                 }
-                return true;
-              }}
-              customRequest={async ({ file, onSuccess, onError }) => {
-                setUploading(true);
-                try {
-                  const rawFile = file as File;
-                  const uploadFile =
-                    isSvgFile(rawFile) && rawFile.type !== 'image/svg+xml'
-                      ? new File([rawFile], rawFile.name, { type: 'image/svg+xml' })
-                      : rawFile;
-                  const res = await cmsApi.uploadImage(uploadFile, folder);
-                  onChange?.(res.url);
-                  message.success('Gambar berhasil diunggah ke Supabase.');
-                  onSuccess?.(res);
-                } catch (err) {
-                  const errorObj =
-                    err instanceof Error ? err : new Error('Gagal mengunggah gambar');
-                  message.error(errorObj.message);
-                  onError?.(errorObj);
-                } finally {
-                  setUploading(false);
-                }
+
+                const normalizedFile =
+                  isSvgFile(file) && file.type !== 'image/svg+xml'
+                    ? new File([file], file.name, { type: 'image/svg+xml' })
+                    : file;
+
+                clearPendingUpload(value);
+                const previewUrl = registerPendingUpload(normalizedFile, folder);
+                onChange?.(previewUrl);
+                return false;
               }}
             >
-              <Button icon={<UploadOutlined />} loading={uploading}>
-                {uploading ? 'Mengunggah...' : 'Upload ke Supabase'}
-              </Button>
+              <Button icon={<UploadOutlined />}>Upload</Button>
             </Upload>
+
+            {pending && (
+              <Tag color="gold" style={{ margin: 0 }}>
+                Pratinjau — belum disimpan
+              </Tag>
+            )}
 
             {value && (
               <Button
                 danger
                 icon={<DeleteOutlined />}
-                onClick={() => onChange?.(null)}
+                onClick={handleClear}
               >
                 Hapus
               </Button>
@@ -123,9 +124,16 @@ export const ImageUploadField = ({
           </Space>
 
           <Input
-            value={value ?? ''}
-            onChange={(e) => onChange?.(e.target.value || null)}
-            placeholder={placeholder}
+            value={pending ? '' : (value ?? '')}
+            onChange={(e) => {
+              clearPendingUpload(value);
+              onChange?.(e.target.value || null);
+            }}
+            placeholder={
+              pending
+                ? 'Gambar siap diunggah saat kamu klik Simpan'
+                : placeholder
+            }
             allowClear
           />
         </Space>

@@ -21,6 +21,7 @@ import {
 } from 'antd';
 import { useEffect, useState } from 'react';
 import { ImageUploadField } from '../components/ImageUploadField';
+import { resolvePendingUpload } from '../utils/pendingUploads';
 import { PageHeader } from '../components/PageHeader';
 import { useAuth } from '../contexts/AuthContext';
 import { cmsApi } from '../services/api';
@@ -78,8 +79,15 @@ export const ProfilePage = () => {
         typeof values?.pdfUrl === 'string' && values.pdfUrl.trim().length > 0
           ? values.pdfUrl.trim()
           : null;
+      const uploadedPhotoUrl = await resolvePendingUpload(
+        values?.general?.profilePhotoUrl,
+      );
       const updated = await cmsApi.profile.update({
         ...values,
+        general: {
+          ...(values?.general ?? {}),
+          profilePhotoUrl: uploadedPhotoUrl ?? '',
+        },
         pdfUrl: normalizedPdfUrl,
       });
       setInitialProfile(updated);
@@ -367,7 +375,7 @@ export const ProfilePage = () => {
       <div className="space-y-5 pb-16">
         <PageHeader
           title="Hero, Resume & Copywriting"
-          subtitle="Sunting identitas situs, foto profil Supabase, teks bilingual (ID & EN), bahasa, dan tautan sosial."
+          subtitle="Sunting identitas situs, foto profil, teks bilingual (ID & EN), bahasa, dan tautan sosial."
           icon={<GlobalOutlined />}
           extra={
             can('SITE_PROFILE', 'UPDATE') && (
@@ -438,7 +446,7 @@ export const ProfilePage = () => {
                         </Col>
                         <Col xs={24}>
                           <Form.Item
-                            label="Foto Profil Hero (Upload ke Supabase atau URL)"
+                            label="Foto Profil Hero (Upload atau URL)"
                             name={['general', 'profilePhotoUrl']}
                           >
                             <ImageUploadField folder="profile" />

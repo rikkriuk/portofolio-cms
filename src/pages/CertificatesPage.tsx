@@ -32,6 +32,7 @@ import {
 } from 'antd';
 import { useState } from 'react';
 import { ImageUploadField } from '../components/ImageUploadField';
+import { resolvePendingUpload } from '../utils/pendingUploads';
 import { PageHeader } from '../components/PageHeader';
 import { useAuth } from '../contexts/AuthContext';
 import { useCmsTable } from '../hooks/useCmsTable';
@@ -88,10 +89,13 @@ export const CertificatesPage = () => {
       const normalizedCategory = Array.isArray(values.category)
         ? String(values.category[0] ?? '').trim()
         : String(values.category ?? '').trim();
+      const resolvedPreviewUrl = await resolvePendingUpload(
+        values.previewEmbedUrl?.trim() || null,
+      );
       const payload = {
         ...values,
         category: normalizedCategory,
-        previewEmbedUrl: values.previewEmbedUrl?.trim() || null,
+        previewEmbedUrl: resolvedPreviewUrl || null,
         sortOrder: values.sortOrder ?? 0,
         isActive: values.isActive ?? true,
       };
@@ -115,7 +119,7 @@ export const CertificatesPage = () => {
     <div className="space-y-5">
       <PageHeader
         title="Certificates & Credentials"
-        subtitle="Kelola daftar sertifikat resmi, warna kartu Neo-Brutal, tautan verifikasi, dan unggah gambar sertifikat ke Supabase."
+        subtitle="Kelola daftar sertifikat resmi, warna kartu Neo-Brutal, tautan verifikasi, dan unggah gambar sertifikat."
         count={table.total}
         countLabel="sertifikat"
         icon={<SafetyCertificateOutlined />}
@@ -336,7 +340,7 @@ export const CertificatesPage = () => {
             </Col>
             <Col xs={24}>
               <Form.Item
-                label="Preview Sertifikat (Upload Gambar ke Supabase atau Link Google Drive Embed)"
+                label="Preview Sertifikat (Upload Gambar atau Link Google Drive Embed)"
                 name="previewEmbedUrl"
               >
                 <ImageUploadField

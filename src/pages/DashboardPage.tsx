@@ -135,7 +135,7 @@ export const DashboardPage = () => {
             Halo, {user?.firstName || user?.username || 'Admin'}
           </Title>
           <Text style={{ color: 'rgba(226, 232, 240, 0.85)' }} className="block max-w-2xl text-sm">
-            Kelola copywriting Hero, unggah foto & thumbnail ke Supabase Storage, dan pantau pesan pengunjung portofolio Anda.
+            Kelola copywriting Hero, unggah foto & thumbnail, dan pantau pesan pengunjung portofolio Anda.
           </Text>
         </div>
 
@@ -291,9 +291,9 @@ export const DashboardPage = () => {
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
                 <CloudUploadOutlined className="text-emerald-600 text-base mt-0.5" />
                 <div>
-                  <div className="font-semibold text-slate-900">Upload Foto ke Supabase</div>
+                  <div className="font-semibold text-slate-900">Upload Foto & Media</div>
                   <Text type="secondary" className="text-xs">
-                    Foto profil, thumbnail project, icon skill, dan sertifikat dapat diunggah langsung ke bucket Supabase.
+                    Foto profil, thumbnail project, icon skill, dan sertifikat akan diunggah saat perubahan disimpan.
                   </Text>
                 </div>
               </div>

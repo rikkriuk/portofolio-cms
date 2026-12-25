@@ -30,6 +30,7 @@ import {
 } from 'antd';
 import { useState } from 'react';
 import { ImageUploadField } from '../components/ImageUploadField';
+import { resolvePendingUpload } from '../utils/pendingUploads';
 import { PageHeader } from '../components/PageHeader';
 import { useAuth } from '../contexts/AuthContext';
 import { useCmsTable } from '../hooks/useCmsTable';
@@ -98,12 +99,15 @@ export const ProjectsPage = () => {
     setSaving(true);
     try {
       const { highlightsIdText, highlightsEnText, ...rest } = values;
+      const resolvedThumbnailUrl = await resolvePendingUpload(
+        rest.thumbnailUrl?.trim() || null,
+      );
       const payload = {
         ...rest,
         stack: rest.stack ?? [],
         highlightsId: linesToArray(highlightsIdText),
         highlightsEn: linesToArray(highlightsEnText),
-        thumbnailUrl: rest.thumbnailUrl?.trim() || null,
+        thumbnailUrl: resolvedThumbnailUrl || null,
         liveUrl: rest.liveUrl?.trim() || null,
         repoUrl: rest.repoUrl?.trim() || null,
         totalUsers: rest.totalUsers?.trim() || null,
@@ -135,7 +139,7 @@ export const ProjectsPage = () => {
     <div className="space-y-5">
       <PageHeader
         title="Portfolio Projects"
-        subtitle="Atur karya unggulan, thumbnail Supabase, tech stack, serta deskripsi & highlights bilingual (ID & EN)."
+        subtitle="Atur karya unggulan, thumbnail, tech stack, serta deskripsi & highlights bilingual (ID & EN)."
         count={table.total}
         countLabel="project"
         icon={<ProjectOutlined />}
@@ -513,7 +517,7 @@ export const ProjectsPage = () => {
                       >
                         <ImageUploadField
                           folder="projects"
-                          placeholder="Upload screenshot project ke Supabase atau tempel URL"
+                          placeholder="Upload screenshot project atau tempel URL"
                         />
                       </Form.Item>
                     </Col>

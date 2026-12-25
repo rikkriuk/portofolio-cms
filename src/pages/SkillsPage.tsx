@@ -27,6 +27,7 @@ import {
 } from 'antd';
 import { useState } from 'react';
 import { ImageUploadField } from '../components/ImageUploadField';
+import { resolvePendingUpload } from '../utils/pendingUploads';
 import { PageHeader } from '../components/PageHeader';
 import { useAuth } from '../contexts/AuthContext';
 import { useCmsTable } from '../hooks/useCmsTable';
@@ -67,9 +68,12 @@ export const SkillsPage = () => {
   const handleSubmit = async (values: Record<string, any>) => {
     setSaving(true);
     try {
+      const resolvedIconUrl = await resolvePendingUpload(
+        values.iconUrl?.trim() || null,
+      );
       const payload = {
         ...values,
-        iconUrl: values.iconUrl?.trim() || null,
+        iconUrl: resolvedIconUrl || null,
         sortOrder: values.sortOrder ?? 0,
         isActive: values.isActive ?? true,
         showInMarquee: values.showInMarquee ?? true,
@@ -316,12 +320,12 @@ export const SkillsPage = () => {
             <Row gutter={12}>
               <Col xs={24}>
                 <Form.Item
-                  label="Icon Skill (Upload SVG/PNG/WebP ke Supabase atau URL)"
+                  label="Icon Skill (Upload SVG/PNG/WebP atau URL)"
                   name="iconUrl"
                 >
                   <ImageUploadField
                     folder="skills"
-                    placeholder="Upload icon SVG/PNG ke Supabase atau tempel URL"
+                    placeholder="Upload icon SVG/PNG atau tempel URL"
                   />
                 </Form.Item>
               </Col>
