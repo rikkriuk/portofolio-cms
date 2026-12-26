@@ -299,6 +299,8 @@ export interface AnalyticsRecentEvent {
   target: string | null;
   path: string;
   country: string | null;
+  region: string | null;
+  city: string | null;
   device: string | null;
   browser: string | null;
   lang: string | null;
@@ -321,6 +323,7 @@ export interface AnalyticsSummaryResponse {
   breakdowns: {
     devices: AnalyticsBreakdownItem[];
     countries: AnalyticsBreakdownItem[];
+    cities: AnalyticsBreakdownItem[];
     languages: AnalyticsBreakdownItem[];
     referrers: AnalyticsBreakdownItem[];
   };

@@ -237,21 +237,26 @@ export const AnalyticsPage = () => {
       ),
     },
     {
-      title: 'Negara / Bahasa',
+      title: 'Lokasi / Bahasa',
       key: 'geo',
-      width: 130,
-      render: (_, record) => (
-        <Space size={4}>
-          {record.country && (
-            <Tag style={{ margin: 0, fontSize: 11 }}>{record.country}</Tag>
-          )}
-          {record.lang && (
-            <Tag color="blue" style={{ margin: 0, fontSize: 11 }}>
-              {record.lang.toUpperCase()}
-            </Tag>
-          )}
-        </Space>
-      ),
+      width: 190,
+      render: (_, record) => {
+        const location = [record.city, record.region, record.country]
+          .filter(Boolean)
+          .join(', ');
+        return (
+          <Space size={4} wrap>
+            {location && (
+              <Tag style={{ margin: 0, fontSize: 11 }}>{location}</Tag>
+            )}
+            {record.lang && (
+              <Tag color="blue" style={{ margin: 0, fontSize: 11 }}>
+                {record.lang.toUpperCase()}
+              </Tag>
+            )}
+          </Space>
+        );
+      },
     },
   ];
 
@@ -459,9 +464,16 @@ export const AnalyticsPage = () => {
               </Col>
               <Col xs={24} sm={12}>
                 <BreakdownCard
+                  title="Kota"
+                  items={data?.breakdowns.cities ?? []}
+                  accentColor="#10B981"
+                />
+              </Col>
+              <Col xs={24} sm={12}>
+                <BreakdownCard
                   title="Negara"
                   items={data?.breakdowns.countries ?? []}
-                  accentColor="#10B981"
+                  accentColor="#14B8A6"
                 />
               </Col>
               <Col xs={24} sm={12}>
